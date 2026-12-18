@@ -1,0 +1,1228 @@
+
+<html>
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-primary);
+  }
+
+  .progress-bar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    z-index: 999;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    opacity: 0.95;
+    margin-bottom: 24px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-number {
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .module-card {
+    background: white;
+    border: 0.5px solid #ddd;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .module-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    border-color: #667eea;
+  }
+
+  .module-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #f0f0f0;
+  }
+
+  .module-content {
+    padding: 24px;
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .module-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .module-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .module-progress {
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .module-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  .progress-text {
+    font-size: 12px;
+    color: #999;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin-top: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .modal-header h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .close-btn {
+    font-size: 28px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .close-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: rotate(90deg);
+  }
+
+  .modal-body {
+    padding: 40px;
+  }
+
+  .lesson-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .lesson-header {
+    background: #f0f0f0;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+  }
+
+  .lesson-header:hover {
+    background: #e8e8f5;
+  }
+
+  .lesson-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: #1a1a1a;
+  }
+
+  .lesson-toggle {
+    font-size: 20px;
+    transition: transform 0.3s;
+    color: #667eea;
+  }
+
+  .lesson-card.open .lesson-toggle {
+    transform: rotate(180deg);
+  }
+
+  .lesson-body {
+    display: none;
+    padding: 24px;
+    background: white;
+    border-top: 0.5px solid #ddd;
+  }
+
+  .lesson-card.open .lesson-body {
+    display: block;
+    animation: slideDown 0.3s;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-container {
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .comparison-slider {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #667eea;
+  }
+
+  .comparison-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .comparison-before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .comparison-before img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .comparison-slider input[type="range"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: col-resize;
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .comparison-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: white;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .comparison-handle:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-embed {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .video-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .quiz-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 24px;
+    border-radius: 12px;
+    margin: 20px 0;
+    color: white;
+  }
+
+  .quiz-section h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .quiz-question {
+    background: rgba(255,255,255,0.1);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .quiz-question label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-question input[type="radio"] {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+  }
+
+  .quiz-question input[type="radio"]:checked + span {
+    font-weight: 600;
+  }
+
+  .quiz-btn {
+    background: white;
+    color: #f5576c;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.3s;
+  }
+
+  .quiz-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+
+  .quiz-result {
+    background: rgba(255,255,255,0.2);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .quiz-result.show {
+    display: block;
+    animation: slideDown 0.3s;
+  }
+
+  .tools-badge {
+    display: inline-block;
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 8px;
+    margin-top: 8px;
+  }
+
+  .tip-box {
+    background: linear-gradient(135deg, #ffd89b 0%, #ff9500 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    color: white;
+  }
+
+  .tip-box strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .practice-box {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    color: white;
+  }
+
+  .practice-box h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .practice-list {
+    list-style: none;
+  }
+
+  .practice-list li {
+    font-size: 14px;
+    margin-bottom: 8px;
+    padding-left: 24px;
+    position: relative;
+  }
+
+  .practice-list li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+
+  .certificate-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .certificate-modal.active {
+    display: flex;
+  }
+
+  .certificate {
+    background: white;
+    padding: 60px;
+    border-radius: 20px;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    border: 8px solid #667eea;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .certificate:before,
+  .certificate:after {
+    content: '⭐';
+    position: absolute;
+    font-size: 40px;
+  }
+
+  .certificate:before {
+    top: 20px;
+    left: 20px;
+  }
+
+  .certificate:after {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .certificate-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .certificate-subtitle {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  .certificate-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+
+  .certificate-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #764ba2;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #764ba2;
+    padding-bottom: 10px;
+  }
+
+  .certificate-date {
+    color: #999;
+    font-size: 14px;
+  }
+
+  .cert-input {
+    padding: 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .cert-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .cert-btn {
+    flex: 1;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .cert-btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .cert-btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+  }
+
+  .cert-btn-secondary {
+    background: #f0f0f0;
+    color: #666;
+  }
+
+  .cert-btn-secondary:hover {
+    background: #e0e0e0;
+  }
+
+  .lesson-complete {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    padding: 16px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    margin: 16px 0;
+    display: none;
+  }
+
+  .lesson-complete.show {
+    display: block;
+    animation: slideDown 0.3s;
+  }
+
+  @media (max-width: 768px) {
+    .step-container {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+    }
+
+    .certificate {
+      padding: 30px;
+      border-width: 4px;
+    }
+
+    .certificate-title {
+      font-size: 28px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>🎨 Canva Mastery 2026</h1>
+    <p>Master Professional Design with Interactive Learning</p>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number" id="completedCount">0</div>
+        <div class="stat-label">Lessons Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="quizzesCount">0</div>
+        <div class="stat-label">Quizzes Passed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="progressPercent">0%</div>
+        <div class="stat-label">Course Progress</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modules-grid" id="modulesGrid"></div>
+</div>
+
+<div class="modal" id="courseModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle">Module Title</h2>
+        <p id="modalSubtitle"></p>
+      </div>
+      <button class="close-btn" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="certificate-modal" id="certificateModal">
+  <div class="certificate" id="certificateContent">
+    <div class="certificate-title">Certificate of Completion</div>
+    <div class="certificate-subtitle">Canva Mastery Course 2026</div>
+    
+    <input type="text" id="userName" class="cert-input" placeholder="Enter your name to generate certificate">
+    
+    <div class="certificate-text">
+      This certifies that
+    </div>
+    
+    <div class="certificate-name" id="certName">Your Name</div>
+    
+    <div class="certificate-text">
+      has successfully completed the Canva Mastery Course and demonstrated proficiency in modern design, brand consistency, and professional creative tools. This certificate recognizes outstanding commitment to design excellence.
+    </div>
+    
+    <div class="certificate-date" id="certDate"></div>
+    
+    <div class="cert-buttons">
+      <button class="cert-btn cert-btn-primary" onclick="downloadCertificate()">📥 Download Certificate</button>
+      <button class="cert-btn cert-btn-secondary" onclick="shareCertificate()">📤 Share Certificate</button>
+      <button class="cert-btn cert-btn-secondary" onclick="closeCertificate()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const courseData = [
+  {
+    title: 'Getting Started with Canva',
+    subtitle: 'Setup & First Steps',
+    icon: 'ti-rocket',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '1.1 Account Setup & Dashboard',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'What is the main difference between Canva Free and Canva Pro?',
+          options: [
+            'Pro has Brand Kit, AI features, and 1TB storage',
+            'Free has more templates',
+            'Pro is only for professionals',
+            'There is no difference'
+          ],
+          correct: 0
+        },
+        steps: [
+          { 
+            title: 'Visit Canva.com', 
+            desc: 'Create a free account or log in. Canva offers both free and Pro versions.',
+            image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop',
+            tools: ['Browser', 'Email', 'Social Login']
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Master Design Tools',
+    subtitle: 'Text, Elements, Colors & Effects',
+    icon: 'ti-palette',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '2.1 The Editor Interface',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        beforeImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=300&fit=crop',
+        afterImage: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&h=300&fit=crop',
+        quiz: {
+          question: 'What is located in the left panel of the Canva editor?',
+          options: [
+            'Design properties and effects',
+            'Elements, Text, Photos, Icons, Shapes',
+            'Undo/Redo buttons',
+            'Share and Download buttons'
+          ],
+          correct: 1
+        },
+        steps: [
+          { 
+            title: 'Toolbar (Top)', 
+            desc: 'Undo/Redo, Search, Share, Download buttons for quick access.',
+            image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop',
+            tools: ['Toolbar', 'Shortcuts', 'Menu']
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Brand Consistency',
+    subtitle: 'Templates & Brand Kits',
+    icon: 'ti-brand-canva',
+    image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '3.1 Brand Kit Setup',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'How many colors should you typically include in your brand kit?',
+          options: [
+            'As many as possible',
+            '4-5 colors',
+            '1-2 colors only',
+            '10+ colors'
+          ],
+          correct: 1
+        },
+        steps: [
+          { 
+            title: 'Define Your Brand', 
+            desc: 'Go to Account > Brand Kit. Add 4-5 colors, 2-3 fonts, and your logo.',
+            image: 'https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=500&h=300&fit=crop',
+            tools: ['Colors', 'Fonts', 'Logo']
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Social Media Design',
+    subtitle: 'Platforms & Dimensions',
+    icon: 'ti-devices',
+    image: 'https://images.unsplash.com/photo-1460925895917-adf4e565d871?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '4.1 Platform Dimensions',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'What is the correct dimension for Instagram Stories?',
+          options: [
+            '1200x628px',
+            '1080x1080px',
+            '1080x1920px',
+            '1200x675px'
+          ],
+          correct: 2
+        },
+        steps: [
+          { 
+            title: 'Instagram Posts', 
+            desc: 'Posts: 1080×1080px | Stories: 1080×1920px | Reels: 1080×1920px.',
+            image: 'https://images.unsplash.com/photo-1611162617471-7d7a07e4b764?w=500&h=300&fit=crop',
+            tools: ['Templates', 'Dimensions', 'Format']
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Advanced Features',
+    subtitle: 'AI & Collaboration',
+    icon: 'ti-sparkles',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '5.1 Magic Design AI',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'Which feature uses AI to generate design options automatically?',
+          options: [
+            'Magic Write',
+            'Magic Design',
+            'Magic Color',
+            'Magic Font'
+          ],
+          correct: 1
+        },
+        steps: [
+          { 
+            title: 'Click Magic Design', 
+            desc: 'Upload an image or describe your vision. AI creates multiple options instantly.',
+            image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop',
+            tools: ['Magic Design', 'AI', 'Automation']
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Real-World Projects',
+    subtitle: 'Apply Everything',
+    icon: 'ti-target',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop',
+    lessons: [
+      {
+        title: '6.1 Social Campaign',
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'How many posts should you create for a 7-day campaign?',
+          options: [
+            '3 posts',
+            '5 posts',
+            '7 posts',
+            '14 posts'
+          ],
+          correct: 2
+        },
+        steps: [
+          { 
+            title: 'Plan Content', 
+            desc: 'Create 7 Instagram posts with a daily theme.',
+            image: 'https://images.unsplash.com/photo-1611162617471-7d7a07e4b764?w=500&h=300&fit=crop',
+            tools: ['Planning', 'Brand Kit', 'Themes']
+          }
+        ]
+      }
+    ]
+  }
+];
+
+let totalLessons = 0;
+let completedLessons = new Set();
+let passedQuizzes = new Set();
+
+function initializeStorage() {
+  if (!localStorage.getItem('canvaCourseProgress')) {
+    localStorage.setItem('canvaCourseProgress', JSON.stringify({
+      completed: [],
+      quizzes: []
+    }));
+  } else {
+    const data = JSON.parse(localStorage.getItem('canvaCourseProgress'));
+    completedLessons = new Set(data.completed);
+    passedQuizzes = new Set(data.quizzes);
+  }
+  
+  courseData.forEach(mod => {
+    mod.lessons.forEach(() => totalLessons++);
+  });
+  
+  updateProgress();
+}
+
+function renderModules() {
+  const grid = document.getElementById('modulesGrid');
+  
+  courseData.forEach((module, idx) => {
+    const completed = module.lessons.filter((_, i) => 
+      completedLessons.has(`${idx}-${i}`)
+    ).length;
+    const progress = (completed / module.lessons.length) * 100;
+    
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.onclick = () => openModule(idx);
+    
+    card.innerHTML = `
+      <img src="${module.image}" alt="${module.title}" class="module-image">
+      <div class="module-content">
+        <div class="module-badge">Module ${idx + 1}</div>
+        <h3 class="module-title">${module.title}</h3>
+        <p class="module-desc">${module.subtitle}</p>
+        <div class="module-progress">
+          <div class="module-progress-fill" style="width: ${progress}%"></div>
+        </div>
+        <div class="progress-text">${completed}/${module.lessons.length} lessons</div>
+      </div>
+    `;
+    
+    grid.appendChild(card);
+  });
+}
+
+function openModule(idx) {
+  const module = courseData[idx];
+  const modal = document.getElementById('courseModal');
+  const title = document.getElementById('modalTitle');
+  const subtitle = document.getElementById('modalSubtitle');
+  const body = document.getElementById('modalBody');
+  
+  title.textContent = module.title;
+  subtitle.textContent = module.subtitle;
+  
+  let html = '';
+  
+  module.lessons.forEach((lesson, lIdx) => {
+    const lessonId = `lesson-${idx}-${lIdx}`;
+    const isCompleted = completedLessons.has(lessonId);
+    const quizPassed = passedQuizzes.has(lessonId);
+    
+    html += `<div class="lesson-card" id="${lessonId}">
+      <div class="lesson-header" onclick="toggleLesson('${lessonId}')">
+        <h3><i class="ti ti-book-2"></i> ${lesson.title} ${isCompleted ? '✓' : ''}</h3>
+        <i class="lesson-toggle ti ti-chevron-down"></i>
+      </div>
+      <div class="lesson-body">`;
+    
+    if (lesson.video) {
+      html += `<div class="video-embed">
+        <iframe src="${lesson.video}" allowfullscreen="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>`;
+    }
+    
+    if (lesson.beforeImage && lesson.afterImage) {
+      html += `<div style="margin: 20px 0;">
+        <p style="margin-bottom: 12px; font-weight: 600; color: #1a1a1a;">Before & After Comparison</p>
+        <div class="comparison-slider">
+          <img src="${lesson.afterImage}" alt="After" class="comparison-image">
+          <div class="comparison-before" style="width: 50%;">
+            <img src="${lesson.beforeImage}" alt="Before" style="width: 200%; height: 100%; object-fit: cover;">
+          </div>
+          <div class="comparison-handle"></div>
+          <input type="range" min="0" max="100" value="50" onchange="updateComparison(this)">
+        </div>
+      </div>`;
+    }
+    
+    lesson.steps.forEach((step) => {
+      html += `<div class="step-container">
+        <div>
+          <h4 class="step-title">${step.title}</h4>
+          <p class="step-desc">${step.desc}</p>
+          <div>`;
+      
+      step.tools.forEach(tool => {
+        html += `<span class="tools-badge"><i class="ti ti-tool"></i> ${tool}</span>`;
+      });
+      
+      html += `</div></div>
+        <img src="${step.image}" alt="${step.title}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px;">
+      </div>`;
+    });
+    
+    if (lesson.quiz) {
+      html += `<div class="quiz-section">
+        <h4><i class="ti ti-help-circle"></i> Knowledge Check</h4>
+        <div class="quiz-question">
+          <p style="margin-bottom: 12px;">${lesson.quiz.question}</p>
+          ${lesson.quiz.options.map((option, i) => `
+            <label>
+              <input type="radio" name="q${idx}-${lIdx}" value="${i}">
+              <span>${option}</span>
+            </label>
+          `).join('')}
+        </div>
+        <button class="quiz-btn" onclick="submitQuiz('${idx}', '${lIdx}', ${lesson.quiz.correct})">Check Answer</button>
+        <div class="quiz-result"></div>
+      </div>`;
+    }
+    
+    html += `<button style="width: 100%; padding: 12px; margin-top: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="markLessonComplete('${idx}', '${lIdx}')">✓ Mark Lesson Complete</button>
+    
+    <div class="lesson-complete" id="complete-${idx}-${lIdx}">
+      <i class="ti ti-check" style="font-size: 24px;"></i> Lesson completed! Great job! 🎉
+    </div>`;
+    
+    html += `</div></div>`;
+  });
+  
+  body.innerHTML = html;
+  modal.classList.add('active');
+}
+
+function toggleLesson(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+function updateComparison(input) {
+  const container = input.parentElement;
+  const before = container.querySelector('.comparison-before');
+  const handle = container.querySelector('.comparison-handle');
+  const value = input.value;
+  
+  before.style.width = value + '%';
+  handle.style.left = value + '%';
+}
+
+function submitQuiz(moduleIdx, lessonIdx, correctAnswer) {
+  const quizSection = event.target.closest('.quiz-section');
+  const selected = quizSection.querySelector('input[type="radio"]:checked');
+  const result = quizSection.querySelector('.quiz-result');
+  
+  if (!selected) {
+    alert('Please select an answer');
+    return;
+  }
+  
+  const isCorrect = parseInt(selected.value) === correctAnswer;
+  const lessonId = `lesson-${moduleIdx}-${lessonIdx}`;
+  
+  if (isCorrect) {
+    result.innerHTML = '<i class="ti ti-check" style="margin-right: 8px; font-size: 20px;"></i>Correct! Excellent work! 🎉';
+    result.style.background = 'rgba(132, 250, 176, 0.3)';
+    passedQuizzes.add(lessonId);
+  } else {
+    result.innerHTML = '<i class="ti ti-x" style="margin-right: 8px; font-size: 20px;"></i>Not quite right. Try again!';
+    result.style.background = 'rgba(245, 87, 108, 0.3)';
+  }
+  
+  result.classList.add('show');
+  saveProgress();
+}
+
+function markLessonComplete(moduleIdx, lessonIdx) {
+  const lessonId = `lesson-${moduleIdx}-${lessonIdx}`;
+  completedLessons.add(lessonId);
+  
+  const completeDiv = document.getElementById(`complete-${moduleIdx}-${lessonIdx}`);
+  completeDiv.classList.add('show');
+  
+  saveProgress();
+  updateProgress();
+}
+
+function saveProgress() {
+  const data = {
+    completed: Array.from(completedLessons),
+    quizzes: Array.from(passedQuizzes)
+  };
+  localStorage.setItem('canvaCourseProgress', JSON.stringify(data));
+}
+
+function updateProgress() {
+  const progress = (completedLessons.size / totalLessons) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+  document.getElementById('completedCount').textContent = completedLessons.size;
+  document.getElementById('quizzesCount').textContent = passedQuizzes.size;
+  
+  if (progress === 100 && completedLessons.size === totalLessons) {
+    showCertificateButton();
+  }
+}
+
+function showCertificateButton() {
+  if (document.getElementById('completionBtn')) return;
+  
+  const hero = document.querySelector('.hero');
+  const btn = document.createElement('button');
+  btn.id = 'completionBtn';
+  btn.innerHTML = '🎓 Generate Certificate';
+  btn.style.cssText = 'background: white; color: #667eea; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 20px; transition: all 0.3s;';
+  btn.onmouseover = () => btn.style.transform = 'scale(1.05)';
+  btn.onmouseout = () => btn.style.transform = 'scale(1)';
+  btn.onclick = () => openCertificate();
+  hero.appendChild(btn);
+}
+
+function openCertificate() {
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('certDate').textContent = `Date: ${dateStr}`;
+  document.getElementById('courseModal').classList.remove('active');
+  document.getElementById('certificateModal').classList.add('active');
+}
+
+function closeCertificate() {
+  document.getElementById('certificateModal').classList.remove('active');
+}
+
+function downloadCertificate() {
+  const name = document.getElementById('userName').value || 'Canva Student';
+  alert(`🎉 Certificate for ${name} is ready to download!\n\nIn a real application, this would generate a PDF certificate.`);
+}
+
+function shareCertificate() {
+  const name = document.getElementById('userName').value || 'Canva Student';
+  alert(`🌟 Share your achievement!\n\nI just completed the Canva Mastery Course 2026! Join me in learning professional design. #CanvaMastery #DesignSkills`);
+}
+
+document.getElementById('userName').addEventListener('input', (e) => {
+  document.getElementById('certName').textContent = e.target.value || 'Your Name';
+});
+
+document.getElementById('courseModal').addEventListener('click', (e) => {
+  if (e.target.id === 'courseModal') closeModal();
+});
+
+function closeModal() {
+  document.getElementById('courseModal').classList.remove('active');
+}
+
+initializeStorage();
+renderModules();
+</script>
+</body>
+</html>
